@@ -1,0 +1,25 @@
+<div class="book-card">
+  <div class="book-badge">{{ book.discountPercentage }}% OFF</div>
+  
+  <div class="book-header">
+    <h3 class="book-title">{{ book.title | uppercase }}</h3>
+    <span class="pub-date">Published: {{ book.publicationDate | date:'mediumDate' }}</span>
+  </div>
+  
+  <div class="book-body">
+    <p class="book-description">
+      {{ book.description | slice:0:50 }}...
+    </p>
+  </div>
+  
+  <div class="book-footer">
+    <div class="price-container">
+      <span class="original-price">
+        {{ book.price | currency:'INR':'symbol':'1.0-2' }}
+      </span>
+      <span class="discounted-price">
+        {{ book.price | discount:book.discountPercentage | currency:'INR':'symbol':'1.0-2' }}
+      </span>
+    </div>
+  </div>
+</div>

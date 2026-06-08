@@ -1,0 +1,29 @@
+<div class="comparison-container">
+  <!-- Method 1: Manual Subscription Column -->
+  <div class="method-column">
+    <div class="column-header">
+      <h2>Method 1: Manual Subscription</h2>
+      <p class="description">Subscribed in TypeScript, data stored in a variable, and manually cleaned up inside <code>ngOnDestroy</code>.</p>
+    </div>
+    
+    <div class="books-grid">
+      <div *ngFor="let book of booksManual" class="grid-item">
+        <app-book-card [book]="book"></app-book-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Method 2: Async Pipe Column -->
+  <div class="method-column">
+    <div class="column-header">
+      <h2>Method 2: Async Pipe</h2>
+      <p class="description">Unwrapped directly in the template using the <code>async</code> pipe. Handles subscriptions and cleanup automatically.</p>
+    </div>
+
+    <div class="books-grid">
+      <div *ngFor="let book of booksObservable$ | async" class="grid-item">
+        <app-book-card [book]="book"></app-book-card>
+      </div>
+    </div>
+  </div>
+</div>
